@@ -48,6 +48,12 @@ local function assertContains(list, expected, message)
     error(message or ("Expected output to contain: " .. expected))
 end
 
+local function assertNotContains(list, expected, message)
+    for _, value in ipairs(list) do
+        if value == expected then error(message or ("Unexpected output: " .. expected)) end
+    end
+end
+
 dofile("main.lua")
 
 -- A collected orb increments score and persists a new personal best.
@@ -72,6 +78,20 @@ printed = {}
 love.draw()
 assertContains(printed, "BEST  9", "Saved best score should load on startup")
 
+-- Losing app focus freezes the timer until focus returns.
+love.load()
+love.focus(false)
+love.update(75)
+love.focus(true)
+love.update(74)
+printed = {}
+love.draw()
+assertNotContains(printed, "TIME UP", "Background time must not consume the round")
+love.update(1.1)
+printed = {}
+love.draw()
+assertContains(printed, "TIME UP", "Timer should continue after app regains focus")
+
 -- Hitting the second barrier must restore the previous safe player position.
 love.touchpressed(3, 330, 476)
 love.update(1)
@@ -82,4 +102,4 @@ assert(playerCircle, "Player circle should be drawn")
 assert(playerCircle.x == 240 and playerCircle.y == 576,
     "Collision should restore the last safe player position")
 
-print("Starlink regression checks passed: score persistence, pause timer, reload and collision.")
+print("Starlink regression checks passed: score persistence, pause timer, reload, app focus and collision.")
