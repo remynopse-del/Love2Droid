@@ -33,6 +33,16 @@ local function spawnGem()
     gem = { x = W * 0.5, y = H * 0.35, r = 13 }
 end
 
+local function loadBest()
+    local ok, data = pcall(love.filesystem.read, "starlink-best.txt")
+    if ok and data then best = math.max(0, tonumber(data) or 0) end
+end
+
+local function saveBest()
+    -- A failed write must never interrupt the game session.
+    pcall(love.filesystem.write, "starlink-best.txt", tostring(best))
+end
+
 local function reset()
     player = { x = W / 2, y = H * 0.72, r = 17, speed = 245 }
     walls = {
@@ -55,6 +65,7 @@ end
 function love.load()
     love.graphics.setDefaultFilter("nearest", "nearest")
     love.math.setRandomSeed(os.time())
+    loadBest()
     reset()
 end
 
@@ -76,6 +87,7 @@ function love.update(dt)
 
     local dx, dy = target.x - player.x, target.y - player.y
     local d = math.sqrt(dx * dx + dy * dy)
+    local previousX, previousY = player.x, player.y
     if d > 3 then
         local step = math.min(d, player.speed * dt)
         player.x = player.x + dx / d * step
@@ -85,15 +97,17 @@ function love.update(dt)
     player.y = clamp(player.y, 105 + player.r, H - player.r)
     for _, wall in ipairs(walls) do
         if circleRect(player.x, player.y, player.r, wall) then
-            -- Stop at the previous safe point by moving back along the attempted direction.
-            player.x = player.x - dx / math.max(d, 1) * math.min(d, player.speed * dt)
-            player.y = player.y - dy / math.max(d, 1) * math.min(d, player.speed * dt)
+            -- Restore the last known safe position; don't reverse the full target vector.
+            player.x, player.y = previousX, previousY
             break
         end
     end
     if distance(player.x, player.y, gem.x, gem.y) < player.r + gem.r then
         score = score + 1
-        best = math.max(best, score)
+        if score > best then
+            best = score
+            saveBest()
+        end
         spawnGem()
     end
     if elapsed >= 75 then gameOver = true end
