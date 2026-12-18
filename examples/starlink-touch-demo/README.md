@@ -29,9 +29,25 @@ The demo contains only Lua source and the LÖVE project configuration; it does n
 - Persistent best score in the game's private LÖVE save directory.
 - No third-party assets or external Lua dependencies.
 
+## Automated verification completed
+
+GitHub Actions passed the following checks on the current implementation:
+
+- Lua 5.1 syntax validation for `conf.lua` and `main.lua`.
+- Headless regression checks for score persistence, pause/timer behaviour, loading a saved best score, and obstacle collision recovery.
+- Creation and upload of an importable `.love` archive.
+
+[View the successful CI run](https://github.com/remynopse-del/Love2Droid/actions/runs/50297249710).
+
+Run the headless checks locally from this directory with:
+
+```sh
+lua5.1 tests/test_game.lua
+```
+
 ## Verification still required
 
-This project has been added as source code only. The GitHub Actions Lua 5.1 syntax workflow has passed for the earlier source revision; the latest collision/save changes are awaiting their own workflow result. It has not yet been executed in Love2Droid or on a physical Android device. Before treating it as release-ready, verify:
+Automated checks do not replace runtime testing. The game has not yet been launched inside Love2Droid or on a physical Android device. Before treating it as release-ready, verify:
 
 - Project import and Play launch in Love2Droid.
 - Touch coordinates on different screen aspect ratios.
@@ -40,6 +56,18 @@ This project has been added as source code only. The GitHub Actions Lua 5.1 synt
 - Audio, lifecycle pause/resume and exported APK installation (audio is not yet implemented).
 - APK package ID, signing certificate and ABI metadata.
 
+## Android packaging branch
+
+The source has also been copied into the dedicated Android packaging fork, using the preferred loose-file embed layout:
+
+- [Starlink Android APK branch](https://github.com/remynopse-del/love-android/tree/starlink/android-apk)
+- [Embedded game source](https://github.com/remynopse-del/love-android/tree/starlink/android-apk/app/src/embed/assets)
+- Package ID: `org.starlink.touchrunner`
+- Display name: `Starlink Touch Runner`
+- Portrait orientation; no-record build variant.
+
+The packaging branch includes a CI task to produce an unsigned APK, but its GitHub Actions run has not yet been observed. The APK is not built or installable yet.
+
 ## Scope
 
-This is a compact reference game, not a full commercial game. Next increments can add audio, sprite animation, level progression and runtime/device regression checks.
+This is a compact reference game, not a full commercial game. Next increments can add audio, sprite animation, level progression and physical-device regression checks.
