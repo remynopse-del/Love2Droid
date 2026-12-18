@@ -1,4 +1,5 @@
 -- Headless regression checks for the Starlink Touch Demo.
+-- Keep these checks deterministic so CI failures are reproducible.
 -- Run from examples/starlink-touch-demo with: lua5.1 tests/test_game.lua
 
 local savedBest
