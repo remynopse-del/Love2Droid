@@ -33,3 +33,14 @@ jobs:
         run: |
           luac5.1 -p conf.lua
           luac5.1 -p main.lua
+      - name: Package importable LÖVE game
+        run: |
+          cd examples/starlink-touch-demo
+          zip -9 ../../starlink-touch-demo.love conf.lua main.lua
+      - name: Upload LÖVE package
+        uses: actions/upload-artifact@v4
+        with:
+          name: starlink-touch-demo-love
+          path: starlink-touch-demo.love
+          if-no-files-found: error
+          retention-days: 14
