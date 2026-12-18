@@ -1,0 +1,35 @@
+name: Starlink demo Lua syntax
+
+on:
+  push:
+    branches:
+      - starlink/demo-vertical-slice
+    paths:
+      - "examples/starlink-touch-demo/**"
+      - ".github/workflows/starlink-demo-check.yml"
+  pull_request:
+    branches:
+      - starlink/demo-vertical-slice
+    paths:
+      - "examples/starlink-touch-demo/**"
+      - ".github/workflows/starlink-demo-check.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  lua-syntax:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+      - name: Install Lua 5.1 syntax checker
+        run: |
+          sudo apt-get update
+          sudo apt-get install --yes lua5.1
+      - name: Validate demo Lua files
+        working-directory: examples/starlink-touch-demo
+        run: |
+          luac5.1 -p conf.lua
+          luac5.1 -p main.lua
