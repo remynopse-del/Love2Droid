@@ -26,7 +26,7 @@ The demo contains only Lua source and the LÖVE project configuration; it does n
 - Delta-time movement and screen-boundary clamping.
 - Static obstacle collision, collectible spawning and score tracking.
 - Pause/resume, timed game-over and restart loop.
-- Automatic timer suspension while the app loses focus.
+- Automatic pause when the app loses focus; manual resume is required after returning.
 - Persistent best score in the game's private LÖVE save directory.
 - No third-party assets or external Lua dependencies.
 
@@ -38,7 +38,7 @@ GitHub Actions passed the following checks on the current implementation (includ
 - Headless regression checks for score persistence, pause/timer behaviour, loading a saved best score, and obstacle collision recovery.
 - Creation and upload of an importable `.love` archive.
 
-[View the latest successful CI run](https://github.com/remynopse-del/Love2Droid/actions/runs/50297570226).
+[View the latest successful CI run](https://github.com/remynopse-del/Love2Droid/actions/runs/50297759233).
 
 Run the headless checks locally from this directory with:
 
