@@ -33,6 +33,9 @@ jobs:
         run: |
           luac5.1 -p conf.lua
           luac5.1 -p main.lua
+      - name: Run headless gameplay regression checks
+        working-directory: examples/starlink-touch-demo
+        run: lua5.1 tests/test_game.lua
       - name: Package importable LÖVE game
         run: |
           cd examples/starlink-touch-demo
