@@ -61,6 +61,19 @@ end
 function love.update(dt)
     if paused or gameOver then return end
     elapsed = elapsed + dt
+
+    -- Keyboard fallback: keep a short moving target in the pressed direction.
+    local kx, ky = 0, 0
+    if love.keyboard.isDown("left", "a") then kx = kx - 1 end
+    if love.keyboard.isDown("right", "d") then kx = kx + 1 end
+    if love.keyboard.isDown("up", "w") then ky = ky - 1 end
+    if love.keyboard.isDown("down", "s") then ky = ky + 1 end
+    if kx ~= 0 or ky ~= 0 then
+        local length = math.sqrt(kx * kx + ky * ky)
+        target.x = player.x + kx / length * 120
+        target.y = player.y + ky / length * 120
+    end
+
     local dx, dy = target.x - player.x, target.y - player.y
     local d = math.sqrt(dx * dx + dy * dy)
     if d > 3 then
@@ -111,8 +124,9 @@ function love.touchreleased(id)
     touchTargets[id] = nil
 end
 
-function love.mousepressed(x, y, button)
-    if button ~= 1 then return end
+function love.mousepressed(x, y, button, istouch)
+    -- Android may synthesize mouse events for touch input; handle each touch once.
+    if istouch or button ~= 1 then return end
     local wx, wy = toWorld(x, y)
     if wx > W - 88 and wy < 90 then paused = not paused
     elseif gameOver then reset()
