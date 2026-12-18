@@ -35,7 +35,7 @@ The demo contains only Lua source and the LÖVE project configuration; it does n
 GitHub Actions passed the following checks on the current implementation (including Android background/focus handling):
 
 - Lua 5.1 syntax validation for `conf.lua` and `main.lua`.
-- Headless regression checks for score persistence, pause/timer behaviour, loading a saved best score, and obstacle collision recovery.
+- Headless regression checks for score persistence, pause/timer behaviour, loading a saved best score, obstacle collision recovery, and manual resume after app focus loss.
 - Creation and upload of an importable `.love` archive.
 
 [View the latest successful CI run](https://github.com/remynopse-del/Love2Droid/actions/runs/50297759233).
