@@ -26,11 +26,12 @@ The demo contains only Lua source and the LÖVE project configuration; it does n
 - Delta-time movement and screen-boundary clamping.
 - Static obstacle collision, collectible spawning and score tracking.
 - Pause/resume, timed game-over and restart loop.
+- Persistent best score in the game's private LÖVE save directory.
 - No third-party assets or external Lua dependencies.
 
 ## Verification still required
 
-This project has been added as source code only. It has not yet been executed in Love2Droid or on a physical Android device. Before treating it as release-ready, verify:
+This project has been added as source code only. The GitHub Actions Lua 5.1 syntax workflow has passed for the earlier source revision; the latest collision/save changes are awaiting their own workflow result. It has not yet been executed in Love2Droid or on a physical Android device. Before treating it as release-ready, verify:
 
 - Project import and Play launch in Love2Droid.
 - Touch coordinates on different screen aspect ratios.
@@ -41,4 +42,4 @@ This project has been added as source code only. It has not yet been executed in
 
 ## Scope
 
-This is a compact reference game, not a full commercial game. Next increments can add audio, sprite animation, persistent best score, level progression and automated Lua checks.
+This is a compact reference game, not a full commercial game. Next increments can add audio, sprite animation, level progression and runtime/device regression checks.
